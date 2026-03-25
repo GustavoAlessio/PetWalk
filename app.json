@@ -1,0 +1,86 @@
+{
+  "expo": {
+    "name": "PetWalk Social",
+    "slug": "petwalk-social",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#6C63FF"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.petwalk.social",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "PetWalk precisa da sua localização para registrar os passeios do seu pet.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "PetWalk precisa da sua localização para registrar os passeios do seu pet mesmo em segundo plano.",
+        "NSCameraUsageDescription": "PetWalk precisa da câmera para tirar fotos do seu pet durante os passeios.",
+        "NSPhotoLibraryUsageDescription": "PetWalk precisa acessar suas fotos para escolher a foto do perfil do seu pet.",
+        "NSPhotoLibraryAddUsageDescription": "PetWalk precisa salvar fotos do passeio na sua galeria.",
+        "NSMicrophoneUsageDescription": "PetWalk precisa do microfone para gravar vídeos dos passeios."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#6C63FF"
+      },
+      "package": "com.petwalk.social",
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_BACKGROUND_LOCATION",
+        "CAMERA",
+        "READ_EXTERNAL_STORAGE",
+        "WRITE_EXTERNAL_STORAGE",
+        "RECEIVE_BOOT_COMPLETED",
+        "VIBRATE",
+        "POST_NOTIFICATIONS"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "PetWalk precisa da sua localização para registrar os passeios do seu pet.",
+          "isAndroidBackgroundLocationEnabled": true
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/notification-icon.png",
+          "color": "#6C63FF",
+          "sounds": []
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "PetWalk precisa da câmera para tirar fotos do seu pet."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "PetWalk precisa acessar suas fotos para o perfil do pet.",
+          "cameraPermission": "PetWalk precisa da câmera para tirar fotos durante os passeios."
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "your-eas-project-id"
+      }
+    }
+  }
+}

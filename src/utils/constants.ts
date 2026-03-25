@@ -1,0 +1,295 @@
+import { Level, Achievement, PremiumFeature } from '../types';
+
+export const LEVELS: Level[] = [
+  {
+    id: 1,
+    name: 'Iniciante',
+    minKm: 0,
+    maxKm: 100,
+    color: '#4CAF50',
+    emoji: '🌱',
+  },
+  {
+    id: 2,
+    name: 'Explorador',
+    minKm: 100,
+    maxKm: 300,
+    color: '#2196F3',
+    emoji: '🗺️',
+  },
+  {
+    id: 3,
+    name: 'Aventureiro',
+    minKm: 300,
+    maxKm: 600,
+    color: '#9C27B0',
+    emoji: '⚡',
+  },
+  {
+    id: 4,
+    name: 'Atleta Canino',
+    minKm: 600,
+    maxKm: 1000,
+    color: '#FF9800',
+    emoji: '🏅',
+  },
+  {
+    id: 5,
+    name: 'Lenda das Trilhas',
+    minKm: 1000,
+    maxKm: Infinity,
+    color: '#F44336',
+    emoji: '🏆',
+  },
+];
+
+export const ACHIEVEMENTS: Achievement[] = [
+  {
+    id: 'first_walk',
+    name: 'Primeiro Passeio!',
+    description: 'Complete seu primeiro passeio com seu pet',
+    emoji: '🐾',
+    condition: 'walks',
+    targetValue: 1,
+    pointsReward: 50,
+    isUnlocked: false,
+  },
+  {
+    id: 'walks_10',
+    name: 'Passeador Dedicado',
+    description: 'Complete 10 passeios',
+    emoji: '🦮',
+    condition: 'walks',
+    targetValue: 10,
+    pointsReward: 100,
+    isUnlocked: false,
+  },
+  {
+    id: 'walks_50',
+    name: 'Mestre dos Passeios',
+    description: 'Complete 50 passeios',
+    emoji: '🌟',
+    condition: 'walks',
+    targetValue: 50,
+    pointsReward: 500,
+    isUnlocked: false,
+  },
+  {
+    id: 'km_10',
+    name: '10 km Percorridos',
+    description: 'Percorra 10 km com seu pet',
+    emoji: '📍',
+    condition: 'totalKm',
+    targetValue: 10,
+    pointsReward: 100,
+    isUnlocked: false,
+  },
+  {
+    id: 'km_50',
+    name: '50 km de Aventura',
+    description: 'Percorra 50 km com seu pet',
+    emoji: '🗺️',
+    condition: 'totalKm',
+    targetValue: 50,
+    pointsReward: 250,
+    isUnlocked: false,
+  },
+  {
+    id: 'km_100',
+    name: 'Centenário das Trilhas',
+    description: 'Percorra 100 km com seu pet',
+    emoji: '💯',
+    condition: 'totalKm',
+    targetValue: 100,
+    pointsReward: 500,
+    isUnlocked: false,
+  },
+  {
+    id: 'streak_7',
+    name: 'Semana Perfeita',
+    description: 'Mantenha uma sequência de 7 dias',
+    emoji: '🔥',
+    condition: 'streak',
+    targetValue: 7,
+    pointsReward: 200,
+    isUnlocked: false,
+  },
+  {
+    id: 'streak_30',
+    name: 'Mês Incrível',
+    description: 'Mantenha uma sequência de 30 dias',
+    emoji: '🌙',
+    condition: 'streak',
+    targetValue: 30,
+    pointsReward: 1000,
+    isUnlocked: false,
+  },
+  {
+    id: 'social_10_likes',
+    name: 'Pet Influencer',
+    description: 'Receba 10 curtidas em seus posts',
+    emoji: '❤️',
+    condition: 'totalLikes',
+    targetValue: 10,
+    pointsReward: 150,
+    isUnlocked: false,
+  },
+  {
+    id: 'social_10_followers',
+    name: 'Explorador Popular',
+    description: 'Tenha 10 seguidores',
+    emoji: '👥',
+    condition: 'followers',
+    targetValue: 10,
+    pointsReward: 200,
+    isUnlocked: false,
+  },
+  {
+    id: 'routine_7_reminders',
+    name: 'Rotina de Ouro',
+    description: 'Complete 7 lembretes consecutivos',
+    emoji: '⏰',
+    condition: 'completedReminders',
+    targetValue: 7,
+    pointsReward: 250,
+    isUnlocked: false,
+  },
+  {
+    id: 'long_walk_5km',
+    name: 'Grande Aventura',
+    description: 'Complete um único passeio de 5 km',
+    emoji: '🏃',
+    condition: 'singleWalkKm',
+    targetValue: 5,
+    pointsReward: 300,
+    isUnlocked: false,
+  },
+];
+
+export const SCORING = {
+  POINTS_PER_WALK: 10,
+  POINTS_PER_KM: 5,
+  POINTS_PER_LIKE_RECEIVED: 2,
+  POINTS_PER_POST: 5,
+  POINTS_PER_STREAK_DAY: 10,
+  POINTS_PER_COMMENT: 1,
+  POINTS_PER_FOLLOW: 3,
+  DOUBLE_POINTS_MULTIPLIER: 2,
+};
+
+export const MIN_WALK_SPEED = 0.5; // m/s (minimum to count movement)
+export const MAX_WALK_SPEED = 8.0; // m/s (maximum reasonable walking/running speed)
+export const REMINDER_GRACE_PERIOD = 30; // minutes before and after scheduled time
+
+export const POST_TYPES = {
+  WALK: 'walk',
+  FEEDING: 'feeding',
+  ACHIEVEMENT: 'achievement',
+  DAILY: 'daily',
+} as const;
+
+export const RANKING_FILTERS = {
+  MOST_KM: 'Mais KM',
+  MOST_POINTS: 'Mais Pontos',
+  MOST_LIKES: 'Mais Curtidos',
+} as const;
+
+export const FEED_FILTERS = {
+  RECENT: 'recent',
+  POPULAR: 'popular',
+  FRIENDS: 'friends',
+} as const;
+
+export const PREMIUM_FEATURES: PremiumFeature[] = [
+  {
+    id: 'advanced_stats',
+    title: 'Estatísticas Avançadas',
+    description: 'Gráficos detalhados de desempenho e progresso',
+    emoji: '📊',
+    availableInFree: false,
+  },
+  {
+    id: 'unlimited_reminders',
+    title: 'Lembretes Ilimitados',
+    description: 'Crie quantos lembretes quiser',
+    emoji: '⏰',
+    availableInFree: false,
+  },
+  {
+    id: 'export_routes',
+    title: 'Exportar Rotas',
+    description: 'Exporte suas rotas em GPX e KML',
+    emoji: '🗺️',
+    availableInFree: false,
+  },
+  {
+    id: 'multiple_pets',
+    title: 'Múltiplos Pets',
+    description: 'Cadastre até 5 pets na mesma conta',
+    emoji: '🐕',
+    availableInFree: false,
+  },
+  {
+    id: 'exclusive_badges',
+    title: 'Badges Exclusivos',
+    description: 'Conquistas e badges especiais premium',
+    emoji: '🏅',
+    availableInFree: false,
+  },
+  {
+    id: 'no_ads',
+    title: 'Sem Anúncios',
+    description: 'Experiência sem interrupções',
+    emoji: '🚫',
+    availableInFree: false,
+  },
+  {
+    id: 'basic_walks',
+    title: 'Registro de Passeios',
+    description: 'Registre e acompanhe seus passeios',
+    emoji: '🐾',
+    availableInFree: true,
+  },
+  {
+    id: 'social_feed',
+    title: 'Feed Social',
+    description: 'Compartilhe momentos com a comunidade',
+    emoji: '📸',
+    availableInFree: true,
+  },
+  {
+    id: 'basic_reminders',
+    title: 'Lembretes Básicos (3)',
+    description: 'Configure até 3 lembretes por dia',
+    emoji: '🔔',
+    availableInFree: true,
+  },
+  {
+    id: 'gamification',
+    title: 'Gamificação',
+    description: 'Pontos, níveis e conquistas básicas',
+    emoji: '🎮',
+    availableInFree: true,
+  },
+];
+
+export const MOCK_POSTS_DATA = [
+  {
+    id: '1',
+    ownerDisplayName: 'Maria Silva',
+    petName: 'Buddy',
+    content: 'Que passeio incrível hoje! Buddy adorou o parque novo 🐕💨',
+    postType: 'walk' as const,
+    likes: ['user1', 'user2', 'user3', 'user4', 'user5'],
+    commentCount: 3,
+  },
+  {
+    id: '2',
+    ownerDisplayName: 'João Santos',
+    petName: 'Luna',
+    content: 'Luna tomou banho e ficou linda demais! ✨🛁',
+    postType: 'daily' as const,
+    likes: ['user1', 'user2'],
+    commentCount: 1,
+  },
+];
